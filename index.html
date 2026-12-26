@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoSolutions CRM: tu WhatsApp vende y atiende solo</title>
+<meta name="description" content="CRM de WhatsApp para pymes: bandeja compartida, embudos de venta, automatizaciones y un asistente de IA sobre la API oficial de WhatsApp Business.">
+<meta name="theme-color" content="#1a69ba">
+<link rel="icon" href="img/planta3.png" type="image/png">
+<link rel="preload" href="fuentes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.classList.add('js')</script>
+<!--
+  NÚMERO DE WHATSAPP: reemplaza NUMERO_WHATSAPP en todo este archivo por tu número
+  con código de país, sin «+» ni espacios (ejemplo de formato: 573001234567).
+-->
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 9 9"><path d="M1 4h2v1h1v-1h1v-1h1v-1h1v-1h1v2h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1z"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 9 9"><path d="M1 4h4v-2h1v1h1v1h1v1h-1v1h-1v1h-1v-2h-4z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="marca" href="#inicio">NeoSolutions</a>
+  <nav class="capsula" aria-label="Principal">
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#para-quien">Para quién es</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton boton-nav" href="https://wa.me/NUMERO_WHATSAPP?text=Hola,%20quiero%20una%20demo%20de%20NeoSolutions%20CRM" target="_blank" rel="noopener">Pedir una demo</a>
+  <button class="boton-menu" type="button" popovertarget="menu">Menú</button>
+  <nav class="menu" id="menu" popover aria-label="Menú">
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#para-quien">Para quién es</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+<!-- ============ 1. PORTADA ============ -->
+<section class="portada" id="inicio">
+  <!--
+    ESCENA POR CAPAS. Todos los PNG miden 640×440, comparten origen y se apilan en este orden.
+    Para cambiar una capa, reemplaza el archivo con el mismo nombre y tamaño (fondo transparente).
+    Se generan con «node arte/generar.mjs».
+      cielo            640×200. Degradado de azul (arriba, donde va el texto) a crema en el horizonte. Se estira.
+      nubes-lejos      Cúmulos bajos y pálidos sobre el horizonte. Fijos.
+      nubes            Nubes grandes con luz arriba a la izquierda. Se mueven muy despacio.
+      colinas          Cerros azulados, casitas y una hilera de árboles en y≈322 (línea del horizonte).
+      pasto            Prado con sol y sombra, estanque a la izquierda y flores pequeñas.
+      arbol            Tronco a la derecha (x≈585) y copa que sale por arriba. arbol-movil: la misma, con copa baja.
+      chico            Sentado, recostado en el tronco, una pierna estirada a la izquierda, leyendo un libro rojo.
+      chico-pagina     Tira de 4 cuadros de 34×26: la página que pasa.
+      pasto-base       Matas y flores que tapan la base del tronco y del chico.
+      laptop           Grande, de frente y en primer plano (tapa x 294–449, y 238–341), con sus matas de pasto.
+                       laptop-movil: la misma, más chica. El chat de la pantalla es HTML, no imagen: div.pantalla.
+      frente           640×72. Hierba de primer plano, desflecada abajo sobre el color de la página.
+  -->
+  <img class="cielo" src="img/cielo.png" alt="" width="640" height="200">
+  <div class="escena" role="img" aria-label="Pixel art de una tarde soleada en un parque: un chico lee un libro recostado contra un árbol. En primer plano, una laptop grande abierta sobre el pasto muestra una conversación de WhatsApp que se responde sola.">
+    <img src="img/nubes-lejos.png" alt="" width="640" height="440">
+    <img class="deriva" src="img/nubes.png" alt="" width="640" height="440">
+    <img src="img/colinas.png" alt="" width="640" height="440">
+    <img src="img/pasto.png" alt="" width="640" height="440">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/arbol-movil.png"><img src="img/arbol.png" alt="" width="640" height="440"></picture>
+    <img src="img/chico.png" alt="" width="640" height="440" >
+    <i class="pagina"></i>
+    <img src="img/pasto-base.png" alt="" width="640" height="440">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/laptop-movil.png"><img src="img/laptop.png" alt="" width="640" height="440" fetchpriority="high"></picture>
+    <div class="pantalla" id="pantalla">
+      <ul class="p-lista">
+        <li class="activa"><i style="--c:#c8663f">M</i><b>María</b></li>
+        <li><i style="--c:#3f6da8">J</i><b>Jorge</b></li>
+        <li><i style="--c:#8a6a1f">L</i><b>Lucía</b></li>
+      </ul>
+      <p class="p-cabeza"><b>María</b><span>Responde la IA</span></p>
+      <div class="p-chat">
+        <p>Hola, ¿qué precio tiene el sofá gris?</p>
+        <p class="yo">¡Hola, María! Cuesta $480. ¿Te lo enviamos?</p>
+        <p>Sí, por favor</p>
+        <p class="yo">Listo. ¿A qué ciudad?</p>
+      </div>
+    </div>
+    <i class="hoja"></i><i class="hoja h2"></i><i class="hoja h3"></i>
+    <i class="mariposa"></i>
+    <ul class="avisos" id="avisos" aria-hidden="true">
+      <li data-pos="2"><svg><use href="#i-check"/></svg><b>Respondido automáticamente</b><span>María, consulta de precios</span></li>
+      <li data-pos="1"><svg><use href="#i-check"/></svg><b>Lead calificado</b><span>Movido a Propuesta</span></li>
+      <li data-pos="0"><svg><use href="#i-check"/></svg><b>Recordatorio enviado</b><span>Seguimiento a Jorge</span></li>
+      <li><svg><use href="#i-check"/></svg><b>Difusión enviada</b><span>A 1.240 contactos</span></li>
+      <li><svg><use href="#i-flecha"/></svg><b>Conversación transferida</b><span>A Ana, de ventas</span></li>
+    </ul>
+  </div>
+  <img class="frente" src="img/frente.png" alt="" width="640" height="72">
+
+  <div class="portada-texto">
+    <h1>Tu WhatsApp vende y atiende solo. <span>Tú, tranquilo.</span></h1>
+    <p>Bandeja compartida, embudos de venta, automatizaciones y un asistente de IA sobre la API oficial de WhatsApp Business.</p>
+    <div class="botones">
+      <a class="boton claro" href="https://wa.me/NUMERO_WHATSAPP?text=Hola,%20quiero%20una%20demo%20de%20NeoSolutions%20CRM" target="_blank" rel="noopener">Pedir una demo</a>
+      <a class="boton vidrio" href="#como-funciona">Ver cómo funciona</a>
+    </div>
+  </div>
+  <button class="pausa" id="pausa" type="button">Pausar animación</button>
+</section>
+
+<!-- ============ 2. EL PROBLEMA ============ -->
+<section class="caja problema" aria-labelledby="t-problema">
+  <h2 id="t-problema">Tus clientes ya te escriben. <span>Contestarles a todos es lo difícil.</span></h2>
+
+  <div class="dolor d1 ver">
+    <div>
+      <h3>Los mensajes se pierden entre varios celulares</h3>
+      <p>Uno lo vio y no contestó. Otro contestó dos veces. El cliente compró en otro lado.</p>
+    </div>
+    <ul class="celulares">
+      <li><b>Celular de ventas</b><span>14 sin leer</span></li>
+      <li><b>Celular de Luis</b><span>Luis está de vacaciones</span></li>
+      <li><b>Celular del local</b><span>Sin batería</span></li>
+    </ul>
+  </div>
+
+  <div class="dolor d2 ver">
+    <div class="olvido">
+      <p class="b yo">Te escribo el lunes con la cotización</p>
+      <p class="hora">Último mensaje: hace 9 días</p>
+    </div>
+    <div>
+      <h3>El cliente se enfría porque nadie le dio seguimiento</h3>
+      <p>Recordar a quién escribirle no debería depender de la memoria de nadie.</p>
+    </div>
+  </div>
+
+  <div class="dolor d3 ver">
+    <h3>¿Cuánto tienes hoy en ventas abiertas? <span>Si hay que revisar chat por chat, no se sabe.</span></h3>
+  </div>
+</section>
+
+<hr class="adorno">
+
+<!-- ============ 3. ASÍ FUNCIONA ============ -->
+<section class="caja demo" id="como-funciona" aria-labelledby="t-demo">
+  <div class="centro">
+    <h2 id="t-demo">Míralo contestar. <span>Y toma el control cuando quieras.</span></h2>
+    <p class="apoyo">Un ejemplo con datos inventados. Prueba el botón «Tomar el control».</p>
+  </div>
+
+  <div class="ui app ver" id="app">
+    <aside class="app-lista" aria-label="Conversaciones de ejemplo">
+      <p class="ui-titulo">Bandeja <span>4 abiertas</span></p>
+      <ul>
+        <li class="activa"><i class="ini" style="--c:#c8663f">M</i><b>María Torres</b><time>10:42</time><span>¿Tienen envío a mi ciudad?</span></li>
+        <li><i class="ini" style="--c:#3f6da8">J</i><b>Jorge Peña</b><time>10:31</time><span>Listo, lo confirmo mañana</span></li>
+        <li><i class="ini" style="--c:#8a6a1f">L</i><b>Lucía Ramos</b><time>10:18</time><span>Nota: pidió factura</span></li>
+        <li><i class="ini" style="--c:#2f7a62">D</i><b>Diego Salas</b><time>09:55</time><span>Gracias, me sirve</span></li>
+      </ul>
+    </aside>
+
+    <div class="app-chat">
+      <p class="ui-titulo"><b>María Torres</b> <span>Ventana de 24 h: quedan 23 h 12 min</span></p>
+      <div class="chat">
+        <p class="b">Hola, vi el sofá gris en su página. ¿Qué precio tiene?</p>
+        <p class="b yo">Hola, María. El sofá gris de tres puestos cuesta $480. ¿Es para sala o para oficina? <em class="ia">IA</em></p>
+        <p class="b">Para sala. ¿Tienen envío a mi ciudad?</p>
+        <p class="b yo">Sí, enviamos a todo el país. ¿Me dices tu ciudad y te confirmo la fecha? <em class="ia">IA</em></p>
+      </div>
+      <div class="control" id="control">
+        <p role="status" id="control-texto">El asistente de IA está respondiendo automáticamente</p>
+        <button class="boton oscuro" type="button" id="tomar">Tomar el control</button>
+      </div>
+      <p class="redactar" id="redactar">El asistente escribe por ti</p>
+    </div>
+
+    <aside class="app-ficha" aria-label="Ficha del contacto de ejemplo">
+      <i class="ini grande" style="--c:#c8663f">M</i>
+      <p class="nombre">María Torres</p>
+      <dl>
+        <div><dt>Etiquetas</dt><dd><em class="et">Sala</em> <em class="et">Nuevo cliente</em></dd></div>
+        <div><dt>Etapa</dt><dd>Calificado</dd></div>
+        <div><dt>Negocio</dt><dd>$480</dd></div>
+        <div><dt>Asignada a</dt><dd id="asignada">Asistente de IA</dd></div>
+        <div><dt>Llegó por</dt><dd>Página web</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <div class="notas">
+    <p><b>Bandeja compartida.</b> Todo tu equipo atiende desde el mismo número y ve lo mismo.</p>
+    <p><b>IA con traspaso a una persona.</b> Cuando no puede ayudar, entrega el chat con un resumen.</p>
+    <p><b>API oficial.</b> Funciona sobre la API oficial de WhatsApp Business.</p>
+  </div>
+</section>
+
+<hr class="adorno">
+
+<!-- ============ 4. FUNCIONES ============ -->
+<div class="caja funciones" id="funciones">
+  <h2>Vende más por WhatsApp <span>sin estar pegado al celular</span></h2>
+
+  <section class="fn" id="bandeja">
+    <div class="fn-texto">
+      <h3>Un solo número para todo el equipo</h3>
+      <p>Asigna cada chat a una persona, deja notas que el cliente no ve y contesta con respuestas rápidas.</p>
+      <p>El temporizador te dice cuánto queda de la ventana de 24 horas. Si se cierra, retomas con una plantilla aprobada por Meta. Y las notificaciones te avisan cuando algo te toca a ti.</p>
+    </div>
+    <div class="fn-ui pila ver">
+      <div class="ui hilo">
+        <p class="ui-titulo"><b>Lucía Ramos</b> <span class="asigna">Asignado a <b>Ana</b></span></p>
+        <div class="chat">
+          <p class="b">¿Me la pueden facturar a nombre de la empresa?</p>
+          <p class="b nota"><b>Nota interna de Ana</b> Pidió factura. Datos en el correo del martes.</p>
+          <p class="b yo">Claro, Lucía. Te la envío hoy mismo.</p>
+        </div>
+      </div>
+      <div class="ui rapidas">
+        <p class="ui-titulo">Respuestas rápidas</p>
+        <ul>
+          <li><b>/envios</b> Costos y tiempos de envío</li>
+          <li><b>/pago</b> Formas de pago</li>
+          <li><b>/horario</b> Horario de atención</li>
+        </ul>
+        <p class="ventana"><span>Ventana de 24 h</span><b>5 h 40 min</b><i style="--v:24%"></i></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fn ancha" id="embudos">
+    <div class="fn-texto">
+      <h3>Sabes cuánto hay en juego y en qué etapa está</h3>
+      <p>Cada negocio avanza por un tablero. Arriba ves el valor del embudo, el ticket promedio y el valor ponderado según la probabilidad de cada etapa. Trabaja en varias monedas.</p>
+    </div>
+    <div class="fn-ui ui kanban ver">
+      <dl class="cifras">
+        <div><dt>Valor del embudo</dt><dd>$5.700</dd></div>
+        <div><dt>Ticket promedio</dt><dd>$950</dd></div>
+        <div><dt>Valor ponderado</dt><dd>$3.020</dd></div>
+        <div class="moneda"><dt>Moneda</dt><dd>USD</dd></div>
+      </dl>
+      <div class="columnas" tabindex="0" role="region" aria-label="Tablero de ventas de ejemplo, se desplaza a los lados">
+        <div><p>Nuevo <span>10 %</span></p>
+          <article><b>Diego Salas</b><span>Silla de oficina</span><em>$400</em></article>
+          <article><b>Paula Núñez</b><span>Mesa auxiliar</span><em>$300</em></article></div>
+        <div><p>Calificado <span>30 %</span></p>
+          <article><b>Jorge Peña</b><span>Comedor de seis puestos</span><em>$900</em></article>
+          <article><b>Clara Vidal</b><span>Dos camas sencillas</span><em>$600</em></article></div>
+        <div class="destino"><p>Propuesta <span>60 %</span></p>
+          <article class="mueve"><b>Lucía Ramos</b><span>Sala para recepción</span><em>$1.500</em></article></div>
+        <div><p>Negociación <span>80 %</span></p>
+          <article><b>Hotel Mirador</b><span>Diez mesas de noche</span><em>$2.000</em></article></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fn vuelta" id="automatizaciones">
+    <div class="fn-texto">
+      <h3>Lo repetitivo se hace solo</h3>
+      <p>Elige cuándo empieza y qué debe pasar. Puedes partir de una plantilla incluida y cambiarla a tu gusto.</p>
+      <dl class="cuando">
+        <div><dt>Empieza con</dt><dd>un primer mensaje, una palabra clave, un botón o lista que alguien toca, una etiqueta nueva, una conversación asignada o un horario.</dd></div>
+        <div><dt>Y entonces</dt><dd>envía mensajes, botones, listas o plantillas, etiqueta, asigna, actualiza un campo, crea un negocio, espera, decide según una condición, llama a un webhook o cierra la conversación.</dd></div>
+      </dl>
+    </div>
+    <div class="fn-ui ui plantillas ver">
+      <p class="ui-titulo">Plantillas incluidas</p>
+      <ul>
+        <li><b>Mensaje de bienvenida</b><span>Saluda en el primer mensaje</span><i class="on"></i></li>
+        <li><b>Fuera de horario</b><span>Avisa cuándo vuelves a atender</span><i class="on"></i></li>
+        <li><b>Calificador de leads</b><span>Pregunta, etiqueta y crea el negocio</span><i class="on"></i></li>
+        <li><b>Recordatorio de seguimiento</b><span>Escribe si el cliente no respondió</span><i></i></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fn" id="flujos">
+    <div class="fn-texto">
+      <h3>Tus clientes eligen y el chat los guía</h3>
+      <p>Arma menús con botones y listas. Empieza con el menú de bienvenida, el bot de preguntas frecuentes o la captura de leads.</p>
+      <p>Toca una opción en el chat de ejemplo.</p>
+    </div>
+    <div class="fn-ui telefono ver" id="flujo">
+      <p class="cabeza"><b>Muebles Roble</b><span>Negocio de ejemplo</span></p>
+      <div class="chat" aria-live="polite">
+        <p class="b">Hola, buenas</p>
+        <div class="b yo menu-bot"><p>¡Hola! Soy el menú de Muebles Roble. ¿Qué necesitas?</p>
+          <button type="button" data-r="Las sillas van desde $90 y los sofás desde $350. ¿Quieres ver el catálogo?">Ver precios</button>
+          <button type="button" data-r="Atendemos de lunes a sábado, de 9:00 a 18:00.">Horarios</button>
+          <button type="button" data-r="Listo. Ana, de ventas, sigue contigo en este chat.">Hablar con una persona</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fn vuelta" id="ia">
+    <div class="fn-texto">
+      <h3>Un asistente que conoce tu negocio y sabe cuándo parar</h3>
+      <p>Responde con la información que tú le das. Pruébalo en un chat aparte antes de activarlo.</p>
+      <p>Sus respuestas llevan una insignia de IA. Si no puede ayudar, pasa el chat a una persona con un resumen. Tú pones el límite de respuestas y ves el registro de uso.</p>
+      <p class="menor">Funciona con tu propia clave de proveedor de IA.</p>
+    </div>
+    <div class="fn-ui pila ver">
+      <div class="ui prueba">
+        <p class="ui-titulo"><b>Chat de pruebas</b> <span>Aún no está activo</span></p>
+        <div class="chat">
+          <p class="b">¿Hacen muebles a medida?</p>
+          <p class="b yo">Sí. Necesito el ancho, el alto y una foto del espacio. <em class="ia">IA</em></p>
+          <p class="b">Mi pedido llegó con una pata rota</p>
+          <p class="b yo">Lamento eso. Te paso con una persona del equipo. <em class="ia">IA</em></p>
+        </div>
+      </div>
+      <div class="ui resumen">
+        <p class="ui-titulo">Resumen para Ana</p>
+        <p>Cliente con un pedido dañado: una pata rota. Pide solución. Aún no envía fotos.</p>
+        <p class="ventana"><span>Respuestas de IA en este chat</span><b>2 de 5</b><i style="--v:40%"></i></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fn" id="difusiones">
+    <div class="fn-texto">
+      <h3>Escríbeles a muchos sin escribir uno por uno</h3>
+      <p>Elige un segmento de contactos, envía una plantilla y sigue el estado de cada mensaje.</p>
+    </div>
+    <div class="fn-ui ui difusion ver">
+      <p class="ui-titulo"><b>Catálogo de temporada</b> <span>Segmento: clientes de sala</span></p>
+      <dl>
+        <div style="--v:100%"><dt>Enviados</dt><dd>1.240</dd></div>
+        <div style="--v:96.6%"><dt>Entregados</dt><dd>1.198</dd></div>
+        <div style="--v:72.8%"><dt>Leídos</dt><dd>903</dd></div>
+        <div style="--v:3.4%" class="falla"><dt>Fallidos</dt><dd>42</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="fn vuelta" id="contactos">
+    <div class="fn-texto">
+      <h3>Cada cliente, con su historia completa</h3>
+      <p>Importa tus contactos, ponles etiquetas y crea los campos que tu negocio necesita. El historial queda en un solo lugar.</p>
+    </div>
+    <div class="fn-ui ui contactos ver">
+      <table>
+        <thead><tr><th>Contacto</th><th>Etiquetas</th><th>Ciudad</th><th>Último mensaje</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">María Torres</th><td><em class="et">Sala</em></td><td>Cali</td><td>Hoy</td></tr>
+          <tr><th scope="row">Jorge Peña</th><td><em class="et">Comedor</em></td><td>Puebla</td><td>Hoy</td></tr>
+          <tr><th scope="row">Clara Vidal</th><td><em class="et">Dormitorio</em></td><td>Quito</td><td>Ayer</td></tr>
+          <tr><th scope="row">Hotel Mirador</th><td><em class="et">Empresa</em></td><td>Cusco</td><td>Lunes</td></tr>
+        </tbody>
+      </table>
+      <p class="ui-titulo pie-tabla"><span>Datos de ejemplo</span> <b>Importar contactos</b></p>
+    </div>
+  </section>
+
+  <div class="llamado ver">
+    <p>¿Lo vemos con tu negocio? <span>Escríbenos y agendamos la demo.</span></p>
+    <a class="boton oscuro" href="https://wa.me/NUMERO_WHATSAPP?text=Hola,%20quiero%20una%20demo%20de%20NeoSolutions%20CRM" target="_blank" rel="noopener">Pedir una demo</a>
+  </div>
+</div>
+
+<!-- ============ 5. CIELO ============ -->
+<section class="cielo-sec" aria-labelledby="t-cielo">
+  <img class="borde-cielo" src="img/borde-cielo.png" alt="" width="640" height="26" loading="lazy">
+  <img class="nube n1" src="img/nube-a.png" alt="" width="130" height="62" loading="lazy">
+  <img class="nube n2" src="img/nube-b.png" alt="" width="96" height="40" loading="lazy">
+  <img class="nube n3" src="img/nube-a.png" alt="" width="130" height="62" loading="lazy">
+  <img class="marco izq" src="img/marco-izq.png" alt="" width="170" height="300" loading="lazy">
+  <img class="marco der" src="img/marco-der.png" alt="" width="170" height="300" loading="lazy">
+  <img class="marco der bajo" src="img/marco-der.png" alt="" width="170" height="300" loading="lazy">
+  <img class="banco" src="img/banco-nubes.png" alt="" width="640" height="74" loading="lazy">
+
+  <div class="cielo-cont">
+    <h2 id="t-cielo">Todo lo que tu equipo necesita <span>en un solo lugar</span></h2>
+
+    <div class="ui constructor ver" id="constructor">
+      <div class="ajustes">
+        <p class="ui-titulo">Automatización</p>
+        <p class="campo"><span>Nombre</span><b>Mensaje de bienvenida</b></p>
+        <p class="campo"><span>Empieza cuando</span><b>Llega un primer mensaje</b></p>
+        <p class="campo"><span>Horario de atención</span><b>Lunes a sábado, 9:00 a 18:00</b></p>
+        <p class="estado"><i class="on"></i> Activa</p>
+      </div>
+      <div class="flujo">
+        <div class="nodo inicio" style="--i:0"><span>Disparador</span><b>Primer mensaje</b></div>
+        <div class="nodo cond" style="--i:1"><span>Condición</span><b>¿Estamos en horario?</b></div>
+        <div class="ramas">
+          <div class="rama" style="--i:2"><p>Sí</p>
+            <div class="nodo"><span>Enviar botones</span><b>Ver precios o hablar con ventas</b></div>
+            <div class="nodo"><span>Asignar</span><b>Equipo de ventas</b></div></div>
+          <div class="rama" style="--i:3"><p>No</p>
+            <div class="nodo"><span>Enviar mensaje</span><b>«Te respondemos a las 9:00»</b></div>
+            <div class="nodo"><span>Etiquetar</span><b>Responder mañana</b></div></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="modulos" aria-label="Módulos del producto">
+      <a href="#bandeja">Bandeja</a><a href="#contactos">Contactos</a><a href="#embudos">Embudos</a><a href="#difusiones">Difusiones</a><a href="#automatizaciones">Automatizaciones</a><a href="#flujos">Flujos</a><a href="#ia">Agentes de IA</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ 6. PARA QUIÉN ES ============ -->
+<section class="caja sopa" id="para-quien" aria-labelledby="t-sopa">
+  <div class="centro">
+    <h2 id="t-sopa">Para cualquier negocio <span>que atiende y vende por WhatsApp</span></h2>
+    <p class="apoyo">Tiendas, clínicas, inmobiliarias, restaurantes, academias, agencias, talleres y hoteles.</p>
+  </div>
+  <div class="letras" id="letras" aria-hidden="true">
+    <p>QW<mark>TIENDA</mark>KLXVUDFG</p>
+    <p>HZRUBV<mark>CLINICA</mark>QPJ</p>
+    <p>X<mark>INMOBILIARIA</mark>WGF</p>
+    <p>JKD<mark>RESTAURANTE</mark>VZ</p>
+    <p>PVUGXQHNZWKFJYBD</p>
+    <p><mark>ACADEMIA</mark>YRXQGZUF</p>
+    <p>FBWZQ<mark>AGENCIA</mark>KXHV</p>
+    <p>GXJQVWFZ<mark>TALLER</mark>KU</p>
+    <p>ZKYU<mark>HOTEL</mark>XWQFBJV</p>
+    <p>VHQXFGZWJKUPYDXR</p>
+  </div>
+</section>
+
+<hr class="adorno">
+
+<!-- ============ 7. EQUIPO Y CONTROL ============ -->
+<section class="caja equipo" aria-labelledby="t-equipo">
+  <div class="equipo-texto">
+    <h2 id="t-equipo">Cada persona con su rol. <span>Tú decides quién entra.</span></h2>
+    <p>Invita a tu equipo con un enlace y elige un rol para cada persona. Conecta varias cuentas de WhatsApp Business y trabaja en modo claro u oscuro.</p>
+  </div>
+  <div class="ui miembros ver">
+    <p class="ui-titulo"><b>Equipo</b> <span>Invitar con un enlace</span></p>
+    <ul>
+      <li><i class="ini" style="--c:#c8663f">C</i><b>Carmen</b><span>Propietaria</span></li>
+      <li><i class="ini" style="--c:#3f6da8">T</i><b>Tomás</b><span>Administrador</span></li>
+      <li><i class="ini" style="--c:#2f7a62">A</i><b>Ana</b><span>Agente</span></li>
+      <li><i class="ini" style="--c:#8a6a1f">R</i><b>Rosa</b><span>Observadora</span></li>
+    </ul>
+  </div>
+  <p class="tecnico"><b>Para perfiles técnicos.</b> API pública con claves por permisos, webhooks salientes y un servidor MCP para manejar el CRM desde asistentes de IA.</p>
+</section>
+
+<hr class="adorno">
+
+<!-- ============ 8. CÓMO EMPEZAR ============ -->
+<section class="caja empezar" aria-labelledby="t-empezar">
+  <h2 id="t-empezar">Empezar toma una conversación. <span>De la conexión nos encargamos contigo.</span></h2>
+  <ol>
+    <li class="ver"><img src="img/planta1.png" alt="" width="40" height="48" loading="lazy"><h3>Agenda la demo</h3><p>Escríbenos por WhatsApp y elegimos un momento.</p></li>
+    <li class="ver"><img src="img/planta2.png" alt="" width="40" height="48" loading="lazy"><h3>Conectamos tu número</h3><p>Dejamos tu número de WhatsApp Business unido al CRM.</p></li>
+    <li class="ver"><img src="img/planta3.png" alt="" width="40" height="48" loading="lazy"><h3>Activas las automatizaciones y la IA</h3><p>Partes de las plantillas y pruebas el asistente antes de encenderlo.</p></li>
+  </ol>
+</section>
+
+<hr class="adorno">
+
+<!-- ============ 9. PREGUNTAS ============ -->
+<section class="caja faq" id="preguntas" aria-labelledby="t-faq">
+  <h2 id="t-faq">Preguntas frecuentes</h2>
+  <div>
+    <details name="faq" open><summary>¿Necesito la API oficial de WhatsApp Business?</summary><p>Sí. NeoSolutions CRM funciona sobre la API oficial de WhatsApp Business. La conexión de tu número es el segundo paso para empezar y la hacemos contigo.</p></details>
+    <details name="faq"><summary>¿Puedo usar mi número actual?</summary><p>Lo revisamos en la demo, porque depende de cómo usas hoy ese número. <mark class="pend">[PENDIENTE: condiciones reales para usar un número existente]</mark></p></details>
+    <details name="faq"><summary>¿La IA responde sola todo el tiempo?</summary><p>No. Puedes tomar el control de cualquier chat o pausarla en ese chat. También le pones un límite de respuestas, y si no puede ayudar pasa la conversación a una persona con un resumen.</p></details>
+    <details name="faq"><summary>¿Mis datos están seguros?</summary><p>Los tokens de acceso se guardan cifrados y solo se usan desde el servidor. Cada cuenta ve únicamente sus propios datos.</p></details>
+    <details name="faq"><summary>¿Cuántas personas pueden usarlo?</summary><p>Puedes invitar a tu equipo con un enlace y darle a cada persona un rol: propietario, administrador, agente u observador. <mark class="pend">[PENDIENTE: límite de usuarios por cuenta, si existe]</mark></p></details>
+  </div>
+</section>
+
+<hr class="adorno">
+
+<!-- ============ 10. CIERRE ============ -->
+<section class="caja cierre-sec" aria-labelledby="t-cierre">
+  <div class="cierre">
+    <img class="cielo" src="img/cielo-tarde.png" alt="" width="640" height="200" loading="lazy">
+    <div class="escena">
+      <picture><source media="(max-width: 759px)" srcset="img/cierre-movil.png"><img src="img/cierre.png" width="640" height="440" loading="lazy" alt="El mismo parque al atardecer. El chico cerró el libro y sonríe. La laptop muestra que no quedan mensajes pendientes."></picture>
+      <p class="aviso-cero"><svg aria-hidden="true"><use href="#i-check"/></svg>0 mensajes pendientes</p>
+    </div>
+    <div class="cierre-texto">
+      <h2 id="t-cierre">Deja que WhatsApp trabaje por ti</h2>
+      <a class="boton claro" href="https://wa.me/NUMERO_WHATSAPP?text=Hola,%20quiero%20una%20demo%20de%20NeoSolutions%20CRM" target="_blank" rel="noopener">Pedir una demo</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="caja">
+    <p class="marca">NeoSolutions</p>
+    <nav aria-label="Pie de página">
+      <a href="#funciones">Funciones</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="https://wa.me/NUMERO_WHATSAPP?text=Hola,%20quiero%20una%20demo%20de%20NeoSolutions%20CRM" target="_blank" rel="noopener">Demo</a>
+    </nav>
+    <p class="legales">
+      <span>Redes <mark class="pend">[PENDIENTE: enlaces]</mark></span>
+      <span>Aviso de privacidad <mark class="pend">[PENDIENTE: enlace]</mark></span>
+      <span>Términos <mark class="pend">[PENDIENTE: enlace]</mark></span>
+    </p>
+  </div>
+  <img src="img/pasto-pie.png" alt="" width="640" height="44" loading="lazy">
+</footer>
+
+<div class="barra" id="barra"><a class="boton oscuro" href="https://wa.me/NUMERO_WHATSAPP?text=Hola,%20quiero%20una%20demo%20de%20NeoSolutions%20CRM" target="_blank" rel="noopener">Pedir una demo</a></div>
+
+<script src="landing.js" defer></script>
+</body>
+</html>
