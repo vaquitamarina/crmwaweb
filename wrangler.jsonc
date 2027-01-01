@@ -1,0 +1,6 @@
+{
+  // Publica esta carpeta en https://landing.neosolutions.workers.dev
+  "name": "landing",
+  "compatibility_date": "2026-12-18",
+  "assets": { "directory": "." }
+}

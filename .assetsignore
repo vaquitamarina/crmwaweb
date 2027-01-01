@@ -1,0 +1,8 @@
+# Lo que está en el repositorio pero no se publica en Cloudflare
+.git
+.gitignore
+.DS_Store
+.wrangler
+node_modules
+arte
+wrangler.jsonc
