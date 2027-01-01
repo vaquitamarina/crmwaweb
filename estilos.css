@@ -326,12 +326,15 @@ summary::after { rotate: 90deg; transition: rotate .25s; }
 details p { padding: 0 44px 24px 0; color: var(--gris); max-width: 38em; }
 
 /* ---------- Cierre ---------- */
+/* 226 píxeles de arte: lo que hace falta para que el titular no toque el aviso ni las nubes */
 .cierre-sec { max-width: 1400px; }
-.cierre { --px: round(up, max(min(100vw, 1400px) / 640, 2px), var(--paso)); --ancho: min(100vw - 2 * var(--margen), 1400px - 2 * var(--margen)); position: relative; height: clamp(560px, 78svh, 680px); border-radius: 16px; overflow: hidden; background: #fde2a0; }
+.cierre { --px: round(up, max(min(100vw, 1400px) / 640, 2px), var(--paso)); --ancho: min(100vw - 2 * var(--margen), 1400px - 2 * var(--margen)); position: relative; height: max(clamp(560px, 78svh, 680px), 226 * var(--px)); border-radius: 16px; overflow: hidden; background: #fde2a0; }
 .cierre .escena { left: clamp(var(--ancho) - 640 * var(--px), var(--ancho) / 2 - 465 * var(--px), 0px); }
 .cierre-texto { position: relative; z-index: 2; padding: clamp(28px, 4vw, 56px); color: #fff; }
 .cierre-texto h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); max-width: 10em; margin-bottom: 26px; }
-.aviso-cero { position: absolute; left: calc(376 * var(--px)); bottom: calc(121 * var(--px)); display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgb(30 44 60 / .86); color: #fff; font-size: 15px; white-space: nowrap; }
+/* La misma pantalla de la portada, sobre laptop-tarde.png */
+.cierre .pantalla { --u: max(11px, 4 * var(--px)); left: calc(375 * var(--px)); top: calc(310 * var(--px)); width: calc(108 * var(--px)); height: calc(69 * var(--px)); }
+.aviso-cero { position: absolute; left: calc(372 * var(--px)); bottom: calc(140 * var(--px)); display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgb(30 44 60 / .86); color: #fff; font-size: 15px; white-space: nowrap; }
 
 /* ---------- Pie ---------- */
 .pie { margin-top: clamp(70px, 8vw, 110px); overflow-x: clip; }
@@ -393,7 +396,8 @@ details p { padding: 0 44px 24px 0; color: var(--gris); max-width: 38em; }
   .ramas { gap: 12px; } .flujo { padding-inline: 14px; }
   .n1 { display: none; } .n2 { top: 14%; right: -12%; }
   .cierre { --px: round(up, 1.5px, var(--paso)); height: 540px; }
-  .aviso-cero { left: calc(372 * var(--px)); }
+  .cierre .pantalla { grid-template-columns: minmax(0, 1fr); }
+  .cierre .p-lista, .cierre .p-chat p:first-child { display: none; }
 }
 @media (max-aspect-ratio: 1/1) {
   .portada { padding-bottom: calc(140 * var(--px) + 122px); } /* el texto nunca pisa los avisos */

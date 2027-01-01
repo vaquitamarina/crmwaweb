@@ -8,7 +8,7 @@ const piezas = {
   cielo: () => E.cielo(), 'nubes-lejos': E.nubesLejos, nubes: E.nubes, colinas: E.colinas, pasto: E.pasto,
   arbol: () => E.arbol(), 'arbol-movil': () => E.arbol(true), chico: () => E.chico(), laptop: () => E.laptopGrande(E.GRANDE), 'laptop-media': () => E.laptopGrande(E.GRANDE_MEDIA), 'laptop-movil': () => E.laptopGrande(E.GRANDE_MOVIL), 'pasto-base': E.pastoBase, frente: E.frente,
   'chico-pagina': () => tira(4, E.hojaLibro, E.PAG),
-  'cielo-tarde': E.cieloTarde, cierre: () => E.cierre(), 'cierre-movil': () => E.cierre(true),
+  'cielo-tarde': E.cieloTarde, 'laptop-tarde': E.laptopTarde, cierre: () => E.cierre(), 'cierre-movil': () => E.cierre(true),
   planta1: () => E.planta(0), planta2: () => E.planta(1), planta3: () => E.planta(2),
   'marco-izq': E.marcoIzq, 'marco-der': E.marcoDer, 'nube-a': E.nubeA, 'nube-b': E.nubeB,
   'borde-cielo': E.bordeCielo, 'banco-nubes': () => E.bancoNubes(), 'pasto-pie': E.pastoPie, mariposa: E.mariposa, hoja: E.hojaCae, adorno: E.adorno,

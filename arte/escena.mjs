@@ -289,6 +289,9 @@ export function cierre(movil) {
   return m;
 }
 
+// La laptop de la portada con luz de tarde. Va encima de cierre.png y tapa la laptop pequeña que ese dibujo ya trae.
+export const laptopTarde = () => laptopGrande(GRANDE_MOVIL).map(q => tinte(q, .7));
+
 // ---------- Marco de la sección de cielo ----------
 export function marcoIzq() {
   const m = new Img(170, 300);

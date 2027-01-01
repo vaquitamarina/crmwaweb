@@ -34,7 +34,7 @@ const charlas = [
   ['Jorge', '¿Abren los sábados?', 'Sí, de 9:00 a 18:00. ¿Te agendo una visita?', 'Dale, a las 11', 'Agendado. Te esperamos el sábado.'],
   ['Lucía', '¿Me mandan el catálogo?', 'Claro, Lucía. Aquí lo tienes.', 'Quiero hablar con alguien', 'Te paso con Ana, de ventas.'],
 ];
-const contactos = $$('.p-lista li'), chat = $('.p-chat');
+const contactos = $$('#pantalla .p-lista li'), chat = $('.p-chat');
 const burbuja = (texto, clase) => { const p = document.createElement('p'); p.className = clase; p.append(texto); chat.append(p); return p; };
 // Espera ms, sin contar el tiempo en pausa ni con la portada fuera de vista
 const espera = async ms => { while (ms > 0) { await new Promise(r => setTimeout(r, 100)); if (!document.hidden && !fuera && !document.documentElement.classList.contains('quieta')) ms -= 100; } };
