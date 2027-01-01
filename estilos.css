@@ -338,7 +338,6 @@ details p { padding: 0 44px 24px 0; color: var(--gris); max-width: 38em; }
 .pie .caja { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 40px; padding-bottom: 44px; }
 .pie nav { display: flex; gap: 8px 28px; flex-wrap: wrap; }
 .pie nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.legales { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-left: auto; color: var(--gris); font-size: 15px; }
 .pie > img { width: calc(640 * var(--px)); max-width: none; height: calc(44 * var(--px)); }
 
 .barra { display: none; }
@@ -373,7 +372,6 @@ details p { padding: 0 44px 24px 0; color: var(--gris); max-width: 38em; }
   .barra.sale { transform: none; visibility: visible; }
   .barra .boton { width: 100%; }
   .pie { padding-bottom: 0; }
-  .legales { margin: 0; }
 }
 @media (max-width: 759px) {
   .app { grid-template-columns: minmax(0, 1fr); }
