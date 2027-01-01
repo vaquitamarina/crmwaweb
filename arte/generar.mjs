@@ -6,7 +6,7 @@ import * as E from './escena.mjs';
 const tira = (n, f, c) => { const s = new Img(c.w * n, c.h); for (let i = 0; i < n; i++) s.draw(f(i).crop(c.x, c.y, c.w, c.h), i * c.w); return s; };
 const piezas = {
   cielo: () => E.cielo(), 'nubes-lejos': E.nubesLejos, nubes: E.nubes, colinas: E.colinas, pasto: E.pasto,
-  arbol: () => E.arbol(), 'arbol-movil': () => E.arbol(true), chico: () => E.chico(), laptop: () => E.laptopGrande(E.GRANDE), 'laptop-movil': () => E.laptopGrande(E.GRANDE_MOVIL), 'pasto-base': E.pastoBase, frente: E.frente,
+  arbol: () => E.arbol(), 'arbol-movil': () => E.arbol(true), chico: () => E.chico(), laptop: () => E.laptopGrande(E.GRANDE), 'laptop-media': () => E.laptopGrande(E.GRANDE_MEDIA), 'laptop-movil': () => E.laptopGrande(E.GRANDE_MOVIL), 'pasto-base': E.pastoBase, frente: E.frente,
   'chico-pagina': () => tira(4, E.hojaLibro, E.PAG),
   'cielo-tarde': E.cieloTarde, cierre: () => E.cierre(), 'cierre-movil': () => E.cierre(true),
   planta1: () => E.planta(0), planta2: () => E.planta(1), planta3: () => E.planta(2),

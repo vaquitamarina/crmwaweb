@@ -56,7 +56,8 @@
       chico-pagina     Tira de 4 cuadros de 34×26: la página que pasa.
       pasto-base       Matas y flores que tapan la base del tronco y del chico.
       laptop           Grande, de frente y en primer plano (tapa x 294–449, y 238–341), con sus matas de pasto.
-                       laptop-movil: la misma, más chica. El chat de la pantalla es HTML, no imagen: div.pantalla.
+                       laptop-movil: la misma, más chica. laptop-media: para 1281–1700px en densidad normal,
+                       donde el píxel del dibujo sube a 3px y la grande taparía el texto. El chat de la pantalla es HTML, no imagen: div.pantalla.
       frente           640×72. Hierba de primer plano, desflecada abajo sobre el color de la página.
   -->
   <img class="cielo" src="img/cielo.png" alt="" width="640" height="200">
@@ -69,7 +70,7 @@
     <img src="img/chico.png" alt="" width="640" height="440" >
     <i class="pagina"></i>
     <img src="img/pasto-base.png" alt="" width="640" height="440">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/laptop-movil.png"><img src="img/laptop.png" alt="" width="640" height="440" fetchpriority="high"></picture>
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/laptop-movil.png"><source media="(min-width: 1281px) and (max-width: 1700px) and (max-resolution: 1.49dppx) and (min-aspect-ratio: 1/1)" srcset="img/laptop-media.png"><img src="img/laptop.png" alt="" width="640" height="440" fetchpriority="high"></picture>
     <div class="pantalla" id="pantalla">
       <ul class="p-lista">
         <li class="activa"><i style="--c:#c8663f">M</i><b>María</b></li>

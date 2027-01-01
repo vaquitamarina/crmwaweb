@@ -239,7 +239,7 @@ export function laptop() {
 }
 
 // Laptop de la portada: grande, de frente y en primer plano. La pantalla queda vacía; el chat es HTML (.pantalla).
-export const GRANDE = { cx: 212, y: 98, w: 156, h: 104, base: 58, ancho: 192 }, GRANDE_MOVIL = { cx: 269, y: 164, w: 118, h: 82, base: 32, ancho: 142 };
+export const GRANDE = { cx: 212, y: 98, w: 156, h: 104, base: 58, ancho: 192 }, GRANDE_MOVIL = { cx: 269, y: 164, w: 118, h: 82, base: 32, ancho: 142 }, GRANDE_MEDIA = { cx: 237, y: 150, w: 118, h: 82, base: 40, ancho: 142 };
 export function laptopGrande({ cx, y, w, h, base, ancho }) {
   const m = new Img(W, H, X0, Y0), r = rng(808), G = ['#1b1e25', '#2b2f38', '#434953', '#6b727d', '#959ca5', '#b9bfc5', '#d6dadb', '#f1f1ec'];
   const x0 = cx - w / 2, y1 = y + h, fin = y1 + base;

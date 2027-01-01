@@ -41,8 +41,8 @@ p { text-wrap: pretty; }
 .claro:hover { background: #e6eef6; }
 .oscuro { background: var(--tinta); color: #fff; }
 .oscuro:hover { background: #41474c; }
-.vidrio { background: rgb(12 66 124 / .5); color: #fff; }
-.vidrio:hover { background: rgb(12 66 124 / .75); }
+.vidrio { background: rgb(12 66 124 / .8); color: #fff; }
+.vidrio:hover { background: rgb(12 66 124 / .92); }
 
 /* ---------- Navegación ---------- */
 .nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 14px var(--margen); color: #fff; transition: background-color .3s, color .3s; }
@@ -407,7 +407,20 @@ details p { padding: 0 44px 24px 0; color: var(--gris); max-width: 38em; }
   h1 { font-size: 2.15rem; }
   .portada { padding-bottom: calc(202 * var(--px) + 16px); }
 }
-@media (max-height: 820px) and (min-width: 1200px) { .portada-texto p { max-width: 38vw; } }
+/* Ventanas bajas: la portada crece lo justo para que el texto quede sobre cielo, no sobre las nubes (tope a 189 píxeles del borde inferior) */
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) {
+  .portada { min-height: max(100svh, calc(189 * var(--px) + 294px)); }
+  .pausa { bottom: calc(100% - 100svh + 26px); }
+}
+/* El párrafo llega hasta el borde de la tapa de la laptop (346 píxeles desde la derecha) */
+@media (max-height: 860px) and (min-width: 1200px) { .portada-texto p { max-width: min(34em, 100vw - 346 * var(--px) - var(--margen) - 24px); } }
+/* Densidad normal: --px sube a 3px y va laptop-media.png, más chica en píxeles pero igual de grande en pantalla */
+@media (min-width: 1281px) and (max-width: 1700px) and (max-resolution: 1.49dppx) and (min-aspect-ratio: 1/1) {
+  h1 { font-size: min(3.1rem, 3.5vw, 6.2vw - 36px); }
+  .portada-texto p { max-width: 34em; }
+  .pantalla { --u: 12px; left: calc(343 * var(--px)); top: calc(296 * var(--px)); width: calc(108 * var(--px)); height: calc(69 * var(--px)); }
+  .avisos { left: calc(454 * var(--px)); }
+}
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { /* celular acostado */
   .portada > .cielo { height: calc(100% - 60 * var(--px)); }
   .portada-texto { max-width: 54%; }
